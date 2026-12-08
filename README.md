@@ -36,3 +36,6 @@ mvn package
 * Toàn bộ JUnit test trong `java-qa-lab` (`66/66`) chạy pass không lỗi.
 * Rà soát sạch secret/token/mật khẩu; không còn thay đổi chưa commit.
 * Mục `BLOCKED` (nếu có): chưa có mục nào bị chặn.
+
+## Cấu hình Timezone mặc định
+- Múi giờ mặc định của hệ thống: 'Asia/Ho_Chi_Minh' (UTC+7)
