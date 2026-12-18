@@ -49,3 +49,47 @@ ROLLBACK;
 -- 8. Kiem tra lai du lieu
 SELECT * FROM users WHERE users_id = 1;
 SELECT * FROM orders;
+
+
+
+-- 9. TC06: Kiem tra truy van AND va OR
+
+-- Tao bang du lieu demo
+CREATE TABLE IF NOT EXISTS users_demo (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    status VARCHAR(20),
+    age INT,
+    verified TINYINT
+);
+
+-- Them du lieu demo
+INSERT INTO users_demo (name, status, age, verified)
+VALUES
+('An', 'ACTIVE', 20, 0),
+('Binh', 'INACTIVE', 20, 1),
+('Chi', 'ACTIVE', 16, 1),
+('Dung', 'ACTIVE', 15, 0);
+
+-- TC06.1: Kiem tra AND
+SELECT *
+FROM users_demo
+WHERE status = 'ACTIVE'
+AND age = 20;
+
+-- TC06.2: Kiem tra OR
+SELECT *
+FROM users_demo
+WHERE age = 20 OR verified = 1;
+
+-- TC06.3: Ket hop AND va OR co dau ngoac
+SELECT *
+FROM users_demo
+WHERE status = 'ACTIVE'
+AND (age = 20 OR verified = 1);
+
+-- TC06.4: Ket hop AND va OR khong co dau ngoac
+SELECT *
+FROM users_demo
+WHERE status = 'ACTIVE'
+AND age = 20 OR verified = 1;
